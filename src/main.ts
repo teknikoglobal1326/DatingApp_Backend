@@ -9,6 +9,7 @@ import { Logger } from 'nestjs-pino';
 import { AppModule } from './app.module';
 import { GlobalHttpExceptionFilter } from './common/filters/global-http-exception.filter';
 import { RequestIdInterceptor } from './common/interceptors/request-id.interceptor';
+import { TransformResponseInterceptor } from './common/interceptors/transform-response.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
@@ -37,7 +38,10 @@ async function bootstrap() {
     }),
   );
   app.useGlobalFilters(new GlobalHttpExceptionFilter());
-  app.useGlobalInterceptors(new RequestIdInterceptor());
+  app.useGlobalInterceptors(
+    new RequestIdInterceptor(),
+    new TransformResponseInterceptor(),
+  );
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('DatingApp Platform API')

@@ -35,3 +35,13 @@ export const jwtConfig = registerAs('jwt', () => ({
   cookieDomain: process.env.COOKIE_DOMAIN ?? 'localhost',
   cookieSecure: process.env.COOKIE_SECURE === 'true',
 }));
+
+export const integrationsConfig = registerAs('integrations', () => ({
+  razorpayKeyId: process.env.RAZORPAY_KEY_ID ?? '',
+  razorpayKeySecret: process.env.RAZORPAY_KEY_SECRET ?? '',
+  razorpayWebhookSecret: process.env.RAZORPAY_WEBHOOK_SECRET ?? '',
+  agoraAppId: process.env.AGORA_APP_ID ?? '',
+  agoraAppCertificate: process.env.AGORA_APP_CERTIFICATE ?? '',
+  agoraWebhookSecret: process.env.AGORA_WEBHOOK_SECRET ?? '',
+  fcmProjectId: process.env.FCM_PROJECT_ID ?? '',
+}));

@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { LoggerModule } from 'nestjs-pino';
 import { appConfig, jwtConfig, redisConfig } from './config/configuration';
 import { RedisModule } from './infrastructure/redis/redis.module';
+import { RealtimeModule } from './realtime/realtime.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { RedisModule } from './infrastructure/redis/redis.module';
       },
     }),
     RedisModule,
+    RealtimeModule,
   ],
 })
 export class WsAppModule {}
